@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sculpt">
+<meta name="theme-color" content="#1a0b33">
+<title>Sculpt</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#efe9fb,#0c0518);
+ --ink:light-dark(#1b1030,#f6f1ff);
+ --soft:light-dark(#5e4f7a,#b9a9d9);
+ --glass:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.07));
+ --glass2:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.12));
+ --edge:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.18));
+ --shadow:light-dark(0 10px 40px rgba(80,40,160,.18),0 10px 40px rgba(0,0,0,.45));
+ --a1:#a970ff;--a2:#e25cff;--a3:#6d5cff}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font:16px/1.5 -apple-system,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;-webkit-font-smoothing:antialiased}
+.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(60px);opacity:light-dark(.55,.75)}
+.aurora i{position:absolute;border-radius:50%;animation:drift 22s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:60vmax;height:60vmax;left:-5%;top:-10%;background:radial-gradient(circle,#7b3cff 0,transparent 65%)}
+.aurora i:nth-child(2){width:55vmax;height:55vmax;right:-10%;top:20%;background:radial-gradient(circle,#d946ef 0,transparent 65%);animation-delay:-8s}
+.aurora i:nth-child(3){width:50vmax;height:50vmax;left:15%;bottom:-15%;background:radial-gradient(circle,#4f46e5 0,transparent 65%);animation-delay:-14s}
+@keyframes drift{to{transform:translate(6vmax,-5vmax) scale(1.12)}}
+.wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 40px)}
+.glass{background:var(--glass);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);border:1px solid var(--edge);border-radius:28px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.05);position:relative;overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.28),transparent 40%,transparent 70%,rgba(255,255,255,.08));pointer-events:none}
+header{display:flex;align-items:flex-end;justify-content:space-between;margin:4px 4px 18px}
+.date{font-size:13px;font-weight:600;color:var(--soft)}
+h1{font:800 34px/1.05 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.02em;margin:2px 0 0}
+.badge{font-size:13px;font-weight:600;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.hero{padding:22px;display:flex;align-items:center;gap:20px}
+.ring{width:132px;height:132px;flex:none}
+.ring circle{fill:none;stroke-width:14;stroke-linecap:round}
+.ring .track{stroke:light-dark(rgba(110,60,200,.12),rgba(255,255,255,.08))}
+.ring .prog{stroke:url(#g);transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 8px rgba(200,100,255,.6))}
+.big{font:800 52px/1 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.03em}
+.big small{font-size:24px;color:var(--soft);font-weight:600}
+.msg{font-weight:600;margin-top:4px}
+.hint{font-size:13px;color:var(--soft)}
+.sec{font-size:13px;font-weight:600;color:var(--soft);margin:24px 8px 8px}
+.list{list-style:none;margin:0;padding:6px}
+.list li+li{border-top:1px solid light-dark(rgba(90,50,160,.08),rgba(255,255,255,.06))}
+.list button{all:unset;box-sizing:border-box;display:flex;gap:14px;align-items:center;width:100%;min-height:60px;padding:10px 12px;border-radius:18px;cursor:pointer;transition:background .25s,transform .15s}
+.list button:active{transform:scale(.98)}
+.list button:focus-visible{outline:2px solid var(--a1);outline-offset:-2px}
+.chk{width:28px;height:28px;border-radius:50%;flex:none;border:1.5px solid light-dark(rgba(90,50,160,.3),rgba(255,255,255,.3));display:grid;place-items:center;transition:all .3s}
+[aria-pressed=true] .chk{background:linear-gradient(135deg,var(--a1),var(--a2));border-color:transparent;box-shadow:0 0 14px rgba(200,100,255,.6)}
+[aria-pressed=true] .chk::after{content:"";width:10px;height:5px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px)}
+.t{font-weight:600;line-height:1.25}.d{font-size:13px;color:var(--soft);line-height:1.3}
+[aria-pressed=true] .t{opacity:.6}
+.pad{padding:18px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;text-align:center}
+.bar{height:84px;border-radius:12px;background:light-dark(rgba(110,60,200,.08),rgba(255,255,255,.06));position:relative;overflow:hidden;margin-bottom:6px}
+.bar i{position:absolute;left:0;right:0;bottom:0;border-radius:12px;background:linear-gradient(180deg,var(--a2),var(--a3))}
+.bar.today{box-shadow:0 0 0 2px var(--a1)}
+.day{font-size:13px;font-weight:600;color:var(--soft)}
+.stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.stat{padding:14px;border-radius:20px;background:var(--glass2);border:1px solid var(--edge)}
+.stat b{font:800 30px/1 -apple-system,"SF Pro Display",Inter,sans-serif;display:block;letter-spacing:-.02em}
+.stat span{font-size:13px;color:var(--soft)}
+.tips{list-style:none;margin:0;padding:6px 18px}
+.tips li{padding:12px 0}.tips li+li{border-top:1px solid light-dark(rgba(90,50,160,.08),rgba(255,255,255,.06))}
+.tips b{display:block;margin-bottom:2px}
+.tips span{color:var(--soft);font-size:15px}
+.row{display:flex;gap:10px;padding:14px}
+.btn{flex:1;font:600 15px -apple-system,Inter,sans-serif;min-height:46px;border-radius:999px;border:1px solid var(--edge);background:var(--glass2);color:var(--ink);cursor:pointer;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.btn:focus-visible{outline:2px solid var(--a1)}
+.foot{font-size:13px;color:var(--soft);text-align:center;margin-top:14px}
+@media(max-width:380px){.hero{flex-direction:column;text-align:center}}
+@media(prefers-reduced-motion:reduce){.aurora i{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="wrap">
+  <header>
+    <div><div class="date" id="date"></div><h1>Sculpt</h1></div>
+    <div class="badge glass" id="badge">🔥 0 days</div>
+  </header>
+
+  <section class="glass hero" aria-label="Today's progress">
+    <svg class="ring" viewBox="0 0 140 140" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e25cff"/><stop offset="1" stop-color="#6d5cff"/></linearGradient></defs>
+      <circle class="track" cx="70" cy="70" r="58"/>
+      <circle class="prog" id="prog" cx="70" cy="70" r="58" transform="rotate(-90 70 70)" stroke-dasharray="364.4" stroke-dashoffset="364.4"/>
+    </svg>
+    <div>
+      <div class="big" id="score">0<small>/8</small></div>
+      <div class="msg" id="msg">Let's start</div>
+      <div class="hint">6 or more keeps your streak alive</div>
+    </div>
+  </section>
+
+  <div class="sec">Today</div>
+  <ul class="list glass" id="list"></ul>
+
+  <div class="sec">This week</div>
+  <section class="glass pad">
+    <div class="week" id="week"></div>
+    <div class="stats">
+      <div class="stat"><b id="streak">0</b><span>day streak</span></div>
+      <div class="stat"><b id="avg">0</b><span>avg per day</span></div>
+    </div>
+  </section>
+
+  <div class="sec">How you get lean</div>
+  <ul class="tips glass">
+    <li><b>Food does most of the work</b><span>The gym builds muscle. Eating decides whether the fat on top comes off. It drops all over, slowly — you can't spot-burn love handles or chest.</span></li>
+    <li><b>Never crash diet</b><span>You're still growing. Skipping meals loses muscle and makes you hungrier. Eat full meals, just smarter.</span></li>
+    <li><b>Protein every meal</b><span>Dal, paneer, eggs, curd, chana, chicken — keeps you full and feeds the muscle you're building.</span></li>
+    <li><b>Biggest quick win</b><span>Cutting cold drinks, juice, sweets and fried snacks beats any extra workout.</span></li>
+    <li><b>Measure with the mirror</b><span>Monthly photos and how clothes fit — not the scale. You're growing, so weight can rise while you get leaner.</span></li>
+    <li><b>About the chest</b><span>Puffiness there is common during puberty and often fades by itself. If it's sore or doesn't change, mention it to a parent or doctor.</span></li>
+  </ul>
+
+  <div class="sec">Data</div>
+  <div class="glass row"><button class="btn" id="undo">Undo</button><button class="btn" id="reset">Clear today</button></div>
+  <p class="foot">Saved privately on this phone.</p>
+</div>
+<script>
+{
+const H=[
+ ["protein","Protein with every meal","Dal, paneer, eggs, curd, chana, chicken"],
+ ["veg","Half the plate veg or fruit","Lunch and dinner"],
+ ["drinks","No sugary drinks","Cold drinks, packaged juice, extra sweet chai"],
+ ["junk","No junk snacks","Chips, biscuits, namkeen, sweets, fried food"],
+ ["move","Moved 45+ minutes","Tennis, cycling, gym or a long walk"],
+ ["water","Water through the day","Keep a bottle with you"],
+ ["slow","Ate slowly, stopped when full","No eating in front of a screen"],
+ ["sleep","Slept 8+ hours","Short sleep makes you hungrier"]
+];
+const KEY="leanHabits.v1",C=364.4;
+let db={};try{db=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){db={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=ymd(new Date()),$=id=>document.getElementById(id),done=k=>(db[k]||[]).length;
+let last=[];
+$("date").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"});
+const msgs=["Let's start","Nice start","Building momentum","Keep it rolling","Halfway there","Strong day","Streak secured","One away from perfect","Perfect day"];
+function render(){
+  const t=db[today]||[];
+  $("list").innerHTML=H.map(([k,a,b])=>'<li><button data-k="'+k+'" aria-pressed="'+t.includes(k)+'"><span class="chk"></span><span><span class="t">'+a+'</span><br><span class="d">'+b+'</span></span></button></li>').join("");
+  $("score").innerHTML=t.length+"<small>/"+H.length+"</small>";
+  $("msg").textContent=msgs[t.length];
+  $("prog").style.strokeDashoffset=C*(1-t.length/H.length);
+  const days=[],now=new Date();
+  for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);days.push(d)}
+  $("week").innerHTML=days.map(d=>{const k=ymd(d),n=done(k);return '<div><div class="bar'+(k===today?" today":"")+'"><i style="height:'+(n/H.length*100)+'%"></i></div><div class="day">'+d.toLocaleDateString(undefined,{weekday:"narrow"})+'</div></div>'}).join("");
+  $("avg").textContent=(days.reduce((s,d)=>s+done(ymd(d)),0)/7).toFixed(1);
+  let s=0,d=new Date();if(done(today)<6)d.setDate(d.getDate()-1);
+  while(done(ymd(d))>=6){s++;d.setDate(d.getDate()-1)}
+  $("streak").textContent=s;
+  $("badge").textContent="🔥 "+s+(s===1?" day":" days");
+}
+function toggle(k){const t=db[today]||(db[today]=[]);const i=t.indexOf(k);if(i>=0)t.splice(i,1);else t.push(k);save();render()}
+$("list").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;last.push(b.dataset.k);toggle(b.dataset.k);try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}});
+$("undo").addEventListener("click",()=>{const k=last.pop();if(k)toggle(k)});
+$("reset").addEventListener("click",()=>{db[today]=[];last=[];save();render()});
+render();
+if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+}
+</script>
+</body>
+</html>
